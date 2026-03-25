@@ -1,4 +1,17 @@
 #!/bin/bash
+
+declare -A args
+
+for arg in "$@"; do
+  KEY="${arg%%=*}"
+  VALUE="${arg#*=}"
+  args["$KEY"]="$VALUE"
+done
+
+servicio="${args[servicio]}"
+entorno="${args[entorno]}"
+version="${args[version]}"
+
 echo "===================================="
 echo "INICIO DEL DESPLIEGUE"
 echo "Servicio: $servicio"
